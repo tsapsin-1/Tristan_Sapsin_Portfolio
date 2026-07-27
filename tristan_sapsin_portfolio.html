@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Tristan Sapsin – Mechanical Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --text: #1A1A18;
+      --text-muted: #6B6B63;
+      --text-faint: #A0A098;
+      --border: rgba(26,26,24,0.1);
+      --border-hover: rgba(26,26,24,0.25);
+      --accent: #2C4A3E;
+      --accent-light: #E8F0ED;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+    .nav-links a.btn:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      padding: 7rem 3rem 5rem;
+      max-width: 780px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 540px;
+    }
+
+    /* SECTION */
+    .section { padding: 4rem 3rem; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* PROJECT CARDS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--accent));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .card:hover::before { opacity: 1; }
+    .card-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ABOUT + SKILLS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .about p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .skills-heading {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 1rem;
+    }
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skills-list li {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 100px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p { font-size: 0.8rem; color: var(--text-faint); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* DIVIDER */
+    hr { border: none; border-top: 1px solid var(--border); margin: 0 3rem; }
+
+    @media (max-width: 640px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .hero { padding: 4rem 1.5rem 3rem; }
+      .section { padding: 3rem 1.5rem; }
+      hr { margin: 0 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { flex-direction: column; gap: 1rem; align-items: flex-start; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">Tristan Sapsin</a>
+    <div class="nav-links">
+      <!-- <a href="about.html">About</a>-->
+     
+      <a href="https://www.linkedin.com/in/tristan-sapsin-7465b8250" class="btn" target="_blank">LinkedIn</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Mechanical Engineering · CU Boulder · Third Year</div>
+    <h1>I build things that work.</em></h1>
+    <p>Mechanical engineering student with a hands-on approach — from full motorcycle rebuilds to lifted Jeeps and vintage car restorations. Every project is designed, fabricated, and finished by me.</p>
+  </div>
+
+  <hr />
+
+  <section class="section" id="projects">
+    <div class="section-header">
+      <span class="section-label">Projects</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="card" style="--card-accent: #C07A2A;">
+        <div class="card-number">01</div>
+        <h3><a href="motorcycle.html" style="color: inherit; text-decoration: none;">1979 Honda CX500C — Café Racer</a></h3>
+        <p>Full teardown and engine rebuild with new gaskets and seals. Designed custom body panels and battery holder in SolidWorks, fabricated from scratch. Rewired sections of the electrical harness to replace degraded connections. Final result: a fully street-legal café racer.</p>
+        <div class="card-tags">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Engine rebuild</span>
+          <span class="tag">Fabrication</span>
+          <span class="tag">Electrical</span>
+          <span class="tag">CAD</span>
+        </div>
+      </div>
+<!-- 
+      <div class="card" style="--card-accent: #2C4A3E;">
+        <div class="card-number">02</div>
+        <h3><a href="jeep.html" style="color: inherit; text-decoration: none;">Jeep — Off-Road Build</a></h3>
+        <p>Complete personal build including suspension lift, off-road wheels and tires, and a full engine rebuild — all done solo. Built to handle serious terrain while remaining reliable on and off the road.</p>
+        <div class="card-tags">
+          <span class="tag">Suspension</span>
+          <span class="tag">Engine rebuild</span>
+          <span class="tag">Fabrication</span>
+          <span class="tag">Off-road</span>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent: #4A6FA5;">
+        <div class="card-number">03</div>
+        <h3><a href="brat.html" style="color: inherit; text-decoration: none;">Brat — Restoration</a></h3>
+        <p>Restoration project on a classic Subaru BRAT, bringing a vintage vehicle back to working condition through mechanical repair and careful attention to the original build.</p>
+        <div class="card-tags">
+          <span class="tag">Restoration</span>
+          <span class="tag">Mechanical repair</span>
+          <span class="tag">Vintage</span>
+        </div>
+      </div>
+-->
+    </div>
+  </section>
+
+  <hr />
+
+  <section class="section" id="about">
+    <div class="section-header">
+      <span class="section-label">About</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about">
+        <h2>Engineering by doing, not just designing.</h2>
+        <p>I'm a third-year mechanical engineering student at the University of Colorado Boulder. My work spans CAD modeling, hands-on fabrication, engine rebuilds, and electrical systems. I learn best by taking things apart and putting them back together — better than before.</p>
+      </div>
+      <div>
+        <p class="skills-heading">Skills</p>
+        <ul class="skills-list">
+          <li>SolidWorks</li>
+          <li>CAD modeling</li>
+          <li>Fabrication</li>
+          <li>Engine rebuild</li>
+          <li>Electrical systems</li>
+          <li>Tolerancing</li>
+          <li>Mechanical repair</li>
+          <li>Troubleshooting</li>
+          <li>System integration</li>
+          <li>Test cell operations</li>
+          <li>Engine testing</li>
+          <li>System validation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Tristan Sapsin · Mechanical Engineering Student · CU Boulder</p>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/tristan-sapsin-7465b8250" target="_blank">LinkedIn</a>
+      <!-- Add your email below, replacing the # -->
+      <a href="mailto:tsapsin@gmail.com">Email</a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>1979 Honda CX500C — Tristan Sapsin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --text: #1A1A18;
+      --text-muted: #6B6B63;
+      --text-faint: #A0A098;
+      --border: rgba(26,26,24,0.1);
+      --border-hover: rgba(26,26,24,0.25);
+      --accent: #C07A2A;
+      --accent-light: #FAF0E0;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 3rem 3rem;
+      max-width: 780px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .meta-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+    .meta-value {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* CONTENT */
+    .content {
+      max-width: 780px;
+      padding: 0 3rem 5rem;
+    }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 1.25rem;
+    }
+
+    .body-text {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    /* STEPS */
+    .steps { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 0.5rem; }
+    .step {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--accent);
+      line-height: 1;
+      padding-top: 2px;
+    }
+    .step h4 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+    .step p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* SKILLS */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.5rem; }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 100px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* RESULT BOX */
+    .result-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+    }
+    .result-box p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* PHOTO GRID & CAPTIONS */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+    .photo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    /* Sizing constraint for the CAD screenshot */
+    .photo-card img.cad-screenshot {
+      object-fit: contain;
+      background: #EAE8E3;
+      padding: 0.5rem;
+    }
+    .photo-caption {
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p { font-size: 0.8rem; color: var(--text-faint); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 640px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .hero { padding: 3rem 1.5rem 2rem; }
+      .content { padding: 0 1.5rem 4rem; }
+      .photo-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; align-items: flex-start; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">Tristan Sapsin</a>
+    <a class="back-link" href="index.html">
+      <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to projects
+    </a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Motorcycle Build</div>
+    <h1>1979 Honda CX500C — <em>Café Racer</em></h1>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Platform</span>
+        <span class="meta-value">1979 Honda CX500C</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Type</span>
+        <span class="meta-value">Full rebuild & custom fabrication</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Result</span>
+        <span class="meta-value">Street-legal café racer</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <p class="section-label">Overview</p>
+    <p class="body-text">The goal of this project was to restore and convert a 1979 Honda CX500C into a custom café racer. Starting from a stock platform, every major system was touched — engine, electrical, and bodywork — with custom components designed in SolidWorks and fabricated from scratch.</p>
+
+    <hr />
+
+    <p class="section-label">Process</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div>
+          <h4>Full teardown</h4>
+          <p>Conducted a complete teardown of the frame, drivetrain, and major assemblies to inspect every component and identify what needed repair or replacement.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div>
+          <h4>Engine rebuild</h4>
+          <p>Serviced the engine with new gaskets and seals. Repaired damaged and aging components to restore full mechanical reliability and functionality.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div>
+          <h4>CAD design & fabrication</h4>
+          <p>Designed custom structural and cosmetic components — including body panels and a battery holder — in SolidWorks before fabrication, ensuring proper fitment and mechanical clearances.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <div>
+          <h4>Electrical rewire</h4>
+          <p>Repaired and rewired sections of the wiring harness to replace degraded connections and restore proper operation of the motorcycle's electrical systems.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">5</span>
+        <div>
+          <h4>Final assembly</h4>
+          <p>Reassembled the motorcycle with all custom components installed, verified all systems, and finished the build as a fully operational street-legal café racer.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <p class="section-label">Photos</p>
+    <div class="photo-grid">
+      <div class="photo-card">
+        <img src="Screenshot 2026-07-27 181524.png" alt="Stock Honda CX500 platform" />
+        <div class="photo-caption">Original stock platform prior to teardown</div>
+      </div>
+      <div class="photo-card">
+        <img class="cad-screenshot" src="Screenshot 2026-07-27 181707.png" alt="SolidWorks CAD battery box" />
+        <div class="photo-caption">SolidWorks CAD model for custom battery box</div>
+      </div>
+      <div class="photo-card">
+        <img src="Finished Motorcycle.jpg" alt="Finished Cafe racer" />
+        <div class="photo-caption">Finished street-legal café racer</div>
+      </div>
+    </div>
+
+    <hr />
+
+    <p class="section-label">Result</p>
+    <div class="result-box">
+      <p>Produced a fully operational, street-legal custom café racer built from a 1979 Honda CX500C. The project demonstrated proficiency in mechanical repair, fabrication, CAD modeling, and electrical troubleshooting — and strengthened the ability to translate CAD designs directly into manufactured parts.</p>
+    </div>
+
+    <hr />
+
+    <p class="section-label">Skills used</p>
+    <div class="tags">
+      <span class="tag">SolidWorks</span>
+      <span class="tag">CAD modeling</span>
+      <span class="tag">Engine rebuild</span>
+      <span class="tag">Fabrication</span>
+      <span class="tag">Electrical systems</span>
+      <span class="tag">Tolerancing</span>
+      <span class="tag">Mechanical repair</span>
+      <span class="tag">System troubleshooting</span>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Tristan Sapsin · Mechanical Engineering Student · CU Boulder</p>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/tristan-sapsin-7465b8250" target="_blank">LinkedIn</a>
+      <a href="mailto:tsapsin@gmail.com">Email</a>
+    </div>
+  </footer>
+
+</body>
+</html>
